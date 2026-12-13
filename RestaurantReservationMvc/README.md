@@ -5,7 +5,7 @@ An ASP.NET Core MVC implementation of the restaurant reservation system for the 
 ## Run the project
 
 1. Ensure PostgreSQL is running and the `restaurant_reservation_system` database exists.
-2. Check the `ConnectionStrings:DefaultConnection` value in `appsettings.json`. For safer local development, replace the password with an environment variable or user secret.
+2. Provide `ConnectionStrings__DefaultConnection` through an environment variable or user secret; the tracked `appsettings.json` contains a password placeholder.
 3. From this directory, run:
 
 ```powershell
@@ -13,9 +13,9 @@ dotnet restore
 dotnet run
 ```
 
-4. Open the URL printed by ASP.NET Core. The configured HTTP profile uses `http://localhost:5080`.
+4. Open the URL printed by ASP.NET Core.
 
-The application calls `EnsureCreated` on startup and adds a sample customer and reservation when the database is empty.
+The application creates the MVC and ASP.NET Core Identity tables on startup and seeds development Admin and Customer accounts. Change the development passwords before deployment.
 
 ## Main features
 
@@ -27,11 +27,15 @@ The application calls `EnsureCreated` on startup and adds a sample customer and 
 - PostgreSQL persistence through EF Core and Npgsql.
 - User-to-reservation foreign-key relationship.
 - Duplicate time-slot capacity validation and meaningful error messages.
+- ASP.NET Core Identity registration and login with Admin and Customer roles.
+- Admin approval/rejection workflow with table assignment.
+- Customer-owned reservation access and CRUD authorization.
 
 ## Database design
 
 - `MvcUsers`: customer identity, email, role, and primary key.
 - `MvcReservations`: booking details and `UserId` foreign key to `MvcUsers`.
+- `AspNetUsers`, `AspNetRoles`, and related tables: authentication and role membership.
 - The MVC tables are intentionally separate from the existing Node/Sequelize tables because their column types and naming conventions differ.
 - Unique indexes protect user email addresses and reservation reference numbers.
 
@@ -43,4 +47,13 @@ The application calls `EnsureCreated` on startup and adds a sample customer and 
 - **Interface:** Shared layout, navigation, responsive Bootstrap tables, and forms.
 - **Validation:** DataAnnotations and server-side capacity checks display validation feedback.
 - **Testing:** Create or edit a booking, verify it appears in the list, refresh the page, then edit and delete it to demonstrate persistence.
-Ctrl + F5
+- **Roles:** Customers manage only their own bookings; Admin users approve, reject, and assign tables.
+
+## Development accounts
+
+The startup seed creates these accounts only for local development:
+
+- Admin: `admin@fiacreeats.com` / `Admin@12345`
+- Customer: `customer@fiacreeats.com` / `Customer@12345`
+
+Do not use these credentials in production.

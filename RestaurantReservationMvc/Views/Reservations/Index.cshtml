@@ -37,7 +37,7 @@
 
 <div class="table-responsive">
 <table class="table table-striped align-middle">
-	<thead><tr><th>Reference</th><th>Guest</th><th>Date</th><th>Time</th><th>Guests</th><th>Status</th><th></th></tr></thead>
+	<thead><tr><th>Reference</th><th>Guest</th><th>Date</th><th>Time</th><th>Guests</th><th>Table</th><th>Status</th><th></th></tr></thead>
 	<tbody>
 	@foreach (var item in Model)
 	{
@@ -47,6 +47,7 @@
 			<td>@item.Date.ToString("dd MMM yyyy")</td>
 			<td>@item.Time.ToString("HH:mm")</td>
 			<td>@item.Guests</td>
+			<td>@(item.Status == "Approved" ? $"Table {item.TableNumber}" : "Assigned after approval")</td>
 			<td><span class="badge text-bg-secondary">@item.Status</span></td>
 			<td class="text-nowrap">
 				<a asp-action="Details" asp-route-id="@item.Id">Details</a> |

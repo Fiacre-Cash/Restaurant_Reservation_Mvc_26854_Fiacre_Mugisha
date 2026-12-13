@@ -1,5 +1,15 @@
-Ctrl + F5 {
+html {
   font-size: 14px;
+}
+
+.auth-card {
+  max-width: 520px;
+  margin: 2rem auto;
+  padding: 2.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2rem rgba(16, 28, 44, 0.1);
 }
 
 @media (min-width: 768px) {
@@ -19,9 +29,10 @@ html {
 
 body {
   margin-bottom: 60px;
-  background: #f7f8fa;
-  color: #172033;
+  background: var(--page-background);
+  color: var(--page-text);
   font-family: "Segoe UI", Arial, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .app-navbar {
@@ -45,6 +56,20 @@ body {
 .navbar-nav .nav-link:hover,
 .navbar-nav .nav-link:focus {
   color: #e7b45b !important;
+}
+
+.theme-toggle {
+  color: #e8edf5;
+  border: 1px solid rgba(232, 237, 245, 0.45);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus {
+  color: #172033;
+  background: #e7b45b;
+  border-color: #e7b45b;
 }
 
 .hero-section {
@@ -100,8 +125,8 @@ body {
 .feature-card {
   height: 100%;
   padding: 1.75rem;
-  background: #ffffff;
-  border: 1px solid #e8ebef;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 0.9rem;
   box-shadow: 0 0.5rem 1.5rem rgba(16, 28, 44, 0.06);
 }
@@ -121,8 +146,42 @@ body {
 
 .feature-card p {
   margin-bottom: 0;
-  color: #667085;
+  color: var(--muted-text);
   line-height: 1.65;
+}
+
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .form-select {
+  color: #edf2f7;
+  background-color: #111827;
+  border-color: #4b5563;
+}
+
+html[data-theme="dark"] .form-control::placeholder {
+  color: #9ca3af;
+}
+
+html[data-theme="dark"] .table {
+  --bs-table-color: var(--page-text);
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: #263244;
+  --bs-table-border-color: var(--border);
+}
+
+html[data-theme="dark"] .text-muted {
+  color: var(--muted-text) !important;
+}
+
+html[data-theme="dark"] .alert-info {
+  color: #cfe8ff;
+  background-color: #17324a;
+  border-color: #285d83;
+}
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .bg-light {
+  color: var(--page-text);
+  background-color: var(--surface) !important;
 }
 
 @media (max-width: 767.98px) {

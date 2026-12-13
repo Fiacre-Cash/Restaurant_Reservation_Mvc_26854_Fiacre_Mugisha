@@ -16,5 +16,8 @@ public class User
     [Required, StringLength(20)]
     public string Role { get; set; } = "Customer";
 
+    [StringLength(450)]
+    public string? IdentityUserId { get; set; }
+
     public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
 }

@@ -1,17 +1,29 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using RestaurantReservationMvc.Models;
 
 namespace RestaurantReservationMvc.Data;
 
-public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : DbContext(options)
+public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext<IdentityUser>(options)
 {
-    public DbSet<User> Users => Set<User>();
+    public new DbSet<User> Users => Set<User>();
     public DbSet<Reservation> Reservations => Set<Reservation>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
+
         modelBuilder.Entity<User>().ToTable("MvcUsers");
         modelBuilder.Entity<Reservation>().ToTable("MvcReservations");
+
+        modelBuilder.Entity<IdentityUser>().ToTable("AspNetUsers");
+        modelBuilder.Entity<IdentityRole>().ToTable("AspNetRoles");
+        modelBuilder.Entity<IdentityUserRole<string>>().ToTable("AspNetUserRoles");
+        modelBuilder.Entity<IdentityUserClaim<string>>().ToTable("AspNetUserClaims");
+        modelBuilder.Entity<IdentityUserLogin<string>>().ToTable("AspNetUserLogins");
+        modelBuilder.Entity<IdentityRoleClaim<string>>().ToTable("AspNetRoleClaims");
+        modelBuilder.Entity<IdentityUserToken<string>>().ToTable("AspNetUserTokens");
 
         modelBuilder.Entity<User>()
             .HasIndex(user => user.Email)

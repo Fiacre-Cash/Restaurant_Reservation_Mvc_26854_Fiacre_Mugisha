@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RestaurantReservationMvc.Data;
@@ -5,7 +7,8 @@ using RestaurantReservationMvc.Models;
 
 namespace RestaurantReservationMvc.Controllers;
 
-public class ReservationsController(ApplicationDbContext context) : Controller
+[Authorize]
+public class ReservationsController(ApplicationDbContext context, UserManager<IdentityUser> userManager) : Controller
 {
     private const int TableCapacity = 5;
 
@@ -15,6 +18,12 @@ public class ReservationsController(ApplicationDbContext context) : Controller
             .Include(reservation => reservation.User)
             .AsNoTracking()
             .AsQueryable();
+
+        if (!User.IsInRole("Admin"))
+        {
+            var identityUser = await userManager.GetUserAsync(User);
+            query = query.Where(reservation => reservation.User != null && reservation.User.IdentityUserId == identityUser!.Id);
+        }
 
         if (!string.IsNullOrWhiteSpace(status))
         {
@@ -44,7 +53,9 @@ public class ReservationsController(ApplicationDbContext context) : Controller
             .AsNoTracking()
             .FirstOrDefaultAsync(item => item.Id == id);
 
-        return reservation is null ? NotFound() : View(reservation);
+        if (reservation is null) return NotFound();
+        if (!User.IsInRole("Admin") && reservation.User?.IdentityUserId != userManager.GetUserId(User)) return Forbid();
+        return View(reservation);
     }
 
     public IActionResult Create()
@@ -54,7 +65,7 @@ public class ReservationsController(ApplicationDbContext context) : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("FullName,Email,Phone,Date,Time,Guests,Seating,Occasion,SpecialRequests")] Reservation reservation)
+    public async Task<IActionResult> Create([Bind("FullName,Email,Phone,Date,Time,Guests,TableNumber,Seating,Occasion,SpecialRequests")] Reservation reservation)
     {
         await ValidateCapacityAsync(reservation);
 
@@ -63,7 +74,8 @@ public class ReservationsController(ApplicationDbContext context) : Controller
             return View(reservation);
         }
 
-        var customer = await context.Users.OrderBy(user => user.Id).FirstOrDefaultAsync();
+        var identityUserId = userManager.GetUserId(User);
+        var customer = await context.Users.FirstOrDefaultAsync(user => user.IdentityUserId == identityUserId);
         if (customer is null)
         {
             ModelState.AddModelError(string.Empty, "No customer account is available. Seed the database before creating a reservation.");
@@ -89,12 +101,14 @@ public class ReservationsController(ApplicationDbContext context) : Controller
         }
 
         var reservation = await context.Reservations.FindAsync(id);
-        return reservation is null ? NotFound() : View(reservation);
+        if (reservation is null) return NotFound();
+        if (!await CanAccessReservationAsync(reservation)) return Forbid();
+        return View(reservation);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, [Bind("Id,FullName,Email,Phone,Date,Time,Guests,Seating,Occasion,SpecialRequests,Status")] Reservation input)
+    public async Task<IActionResult> Edit(int id, [Bind("Id,FullName,Email,Phone,Date,Time,Guests,TableNumber,Seating,Occasion,SpecialRequests,Status")] Reservation input)
     {
         if (id != input.Id)
         {
@@ -112,6 +126,7 @@ public class ReservationsController(ApplicationDbContext context) : Controller
         {
             return NotFound();
         }
+        if (!await CanAccessReservationAsync(reservation)) return Forbid();
 
         reservation.FullName = input.FullName;
         reservation.Email = input.Email;
@@ -122,7 +137,12 @@ public class ReservationsController(ApplicationDbContext context) : Controller
         reservation.Seating = input.Seating;
         reservation.Occasion = input.Occasion ?? string.Empty;
         reservation.SpecialRequests = input.SpecialRequests ?? string.Empty;
-        reservation.Status = input.Status;
+
+        if (User.IsInRole("Admin"))
+        {
+            reservation.TableNumber = input.TableNumber;
+            reservation.Status = input.Status;
+        }
 
         await context.SaveChangesAsync();
         TempData["SuccessMessage"] = "Reservation updated successfully.";
@@ -137,10 +157,13 @@ public class ReservationsController(ApplicationDbContext context) : Controller
         }
 
         var reservation = await context.Reservations
+            .Include(item => item.User)
             .AsNoTracking()
             .FirstOrDefaultAsync(item => item.Id == id);
 
-        return reservation is null ? NotFound() : View(reservation);
+        if (reservation is null) return NotFound();
+        if (!User.IsInRole("Admin") && reservation.User?.IdentityUserId != userManager.GetUserId(User)) return Forbid();
+        return View(reservation);
     }
 
     [HttpPost, ActionName("Delete")]
@@ -151,6 +174,10 @@ public class ReservationsController(ApplicationDbContext context) : Controller
         if (reservation is null)
         {
             return NotFound();
+        }
+        if (!User.IsInRole("Admin") && reservation.UserId != (await context.Users.SingleAsync(user => user.IdentityUserId == userManager.GetUserId(User))).Id)
+        {
+            return Forbid();
         }
 
         context.Reservations.Remove(reservation);
@@ -171,5 +198,14 @@ public class ReservationsController(ApplicationDbContext context) : Controller
         {
             ModelState.AddModelError(string.Empty, "No tables are available for this date and time.");
         }
+    }
+
+    private async Task<bool> CanAccessReservationAsync(Reservation reservation)
+    {
+        if (User.IsInRole("Admin")) return true;
+
+        var identityUserId = userManager.GetUserId(User);
+        return identityUserId is not null && await context.Users
+            .AnyAsync(user => user.Id == reservation.UserId && user.IdentityUserId == identityUserId);
     }
 }

@@ -9,6 +9,7 @@
 		<dt class="col-sm-3">Guest</dt><dd class="col-sm-9">@Model.FullName</dd>
 		<dt class="col-sm-3">Contact</dt><dd class="col-sm-9">@Model.Email / @Model.Phone</dd>
 		<dt class="col-sm-3">Booking</dt><dd class="col-sm-9">@Model.Date.ToString("dd MMM yyyy") at @Model.Time.ToString("HH:mm") for @Model.Guests guest(s)</dd>
+		<dt class="col-sm-3">Table</dt><dd class="col-sm-9">Table @Model.TableNumber</dd>
 		<dt class="col-sm-3">Seating</dt><dd class="col-sm-9">@Model.Seating</dd>
 		<dt class="col-sm-3">Occasion</dt><dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Occasion) ? "None" : Model.Occasion)</dd>
 		<dt class="col-sm-3">Status</dt><dd class="col-sm-9">@Model.Status</dd>

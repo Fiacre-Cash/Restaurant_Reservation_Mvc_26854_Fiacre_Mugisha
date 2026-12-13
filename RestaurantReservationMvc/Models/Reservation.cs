@@ -31,6 +31,10 @@ public class Reservation
     [Range(1, 20)]
     public int Guests { get; set; } = 2;
 
+    [Range(1, 50)]
+    [Display(Name = "Table number")]
+    public int TableNumber { get; set; } = 1;
+
     [Required, StringLength(20)]
     public string Seating { get; set; } = "Any";
 

@@ -1,165 +1,111 @@
-# Restaurant Reservation System
+# Fiacre Eats Restaurant Reservation System
 
-A full-stack web application for restaurant table reservations, built with modern technologies. This system allows customers to browse the menu, make reservations, and manage their bookings, while providing administrators with comprehensive tools to manage reservations, staff, tables, and menu items.
+A database-backed restaurant reservation system built with ASP.NET Core MVC, Razor Views, Entity Framework Core, and PostgreSQL.
 
-## 🚀 Features
+## Project features
 
-### Customer Features
-- **User Registration & Authentication**: Secure user accounts with JWT-based authentication
-- **Menu Browsing**: View restaurant menu with detailed item descriptions
-- **Table Reservations**: Easy-to-use reservation system with real-time availability checking
-- **Reservation Management**: View, track, and manage personal reservations
-- **Responsive Design**: Mobile-friendly interface for seamless user experience
+- Fiacre Eats home dashboard and shared responsive navigation.
+- Customer registration, login, logout, and role-based authorization.
+- Reservation create, list, search, filter, details, edit, and delete operations.
+- PostgreSQL persistence through Entity Framework Core and Npgsql.
+- Admin dashboard with reservation counts, approval, rejection, and table assignment.
+- Validation for required fields, email, phone, guest limits, dates, times, and booking capacity.
+- Color-coded reservation statuses and success/error feedback.
+- Local hero image, branded error page, privacy information, and light/dark theme support.
+- Automated tests for validation, admin workflow, and customer authorization.
 
-### Admin Features
-- **Dashboard Overview**: Comprehensive statistics and insights
-- **Reservation Management**: View, update, and manage all reservations
-- **Staff Management**: Manage restaurant staff accounts
-- **Table Management**: Configure and manage table availability
-- **Menu Management**: Add, edit, and remove menu items
-- **Settings**: System configuration and preferences
+## Technology stack
 
-## 🛠 Tech Stack
+- .NET 10 and ASP.NET Core MVC
+- C# and Razor Views
+- Entity Framework Core
+- Npgsql PostgreSQL provider
+- ASP.NET Core Identity
+- Bootstrap and custom CSS
+- xUnit automated tests
 
-### Backend
-- **Node.js** - Runtime environment
-- **Express.js** - Web framework
-- **PostgreSQL** - Database
-- **Sequelize** - ORM for database operations
-- **JWT** - Authentication tokens
-- **bcrypt** - Password hashing
-- **CORS** - Cross-origin resource sharing
+## Requirements
 
-### Frontend
-- **React** - UI library
-- **React Router** - Client-side routing
-- **Axios** - HTTP client for API calls
-- **CSS** - Styling
+Install the following before running the application:
 
-## 📋 Prerequisites
+- Visual Studio with ASP.NET Core/.NET 10 support, or the .NET 10 SDK.
+- PostgreSQL running on `localhost:5432`.
+- A PostgreSQL database named `restaurant_reservation_system`.
 
-Before running this application, make sure you have the following installed:
+Create the database in pgAdmin or with PostgreSQL SQL:
 
-- **Node.js** (v14 or higher)
-- **PostgreSQL** (v12 or higher)
-- **npm** or **yarn** package manager
-
-## 🔧 Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Fiacre-Cash/Restaurant_reservation_system.git
-   cd restaurant-system
-   ```
-
-2. **Backend Setup**
-   ```bash
-   cd backend
-   npm install
-   ```
-
-3. **Frontend Setup**
-   ```bash
-   cd ../frontend
-   npm install
-   ```
-
-4. **Database Configuration**
-
-   Create a PostgreSQL database and update the connection details in `backend/.env`:
-   ```env
-   DATABASE_URL=postgresql://username:password@localhost:5432/database_name
-   JWT_SECRET=your_jwt_secret_key
-   PORT=5000
-   ```
-
-5. **Database Initialization**
-
-   The application will automatically create tables on first run. To seed initial data:
-   ```bash
-   cd backend
-   node scripts/seedUsers.js
-   node scripts/makeAdmin.js
-   ```
-
-## 🚀 Running the Application
-
-1. **Start the Backend Server**
-   ```bash
-   cd backend
-   npm start
-   ```
-   The server will run on `http://localhost:5000`
-
-2. **Start the Frontend**
-   ```bash
-   cd frontend
-   npm start
-   ```
-   The application will be available at `http://localhost:3000`
-
-## 📡 API Endpoints
-
-### Authentication
-- `POST /api/auth/register` - User registration
-- `POST /api/auth/login` - User login
-
-### Reservations
-- `POST /api/reservations` - Create reservation
-- `GET /api/reservations/my` - Get user's reservations
-- `GET /api/reservations` - Get all reservations (Admin)
-- `GET /api/reservations/stats` - Get reservation statistics (Admin)
-- `PATCH /api/reservations/:id/status` - Update reservation status (Admin)
-- `DELETE /api/reservations/:id` - Cancel reservation
-
-## 🗂 Project Structure
-
-```
-restaurant-system/
-├── backend/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── scripts/
-│   ├── db.js
-│   ├── server.js
-│   └── package.json
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── styles/
-│   │   └── utils/
-│   └── package.json
-├── .gitignore
-└── README.md
+```sql
+CREATE DATABASE restaurant_reservation_system;
 ```
 
-## 🔐 Default Credentials
+## Secure database configuration
 
-After running the seed scripts, you can use these credentials:
+The tracked `RestaurantReservationMvc/appsettings.json` intentionally contains no database password. Configure the local connection string with ASP.NET Core user secrets from the repository root:
 
-- **Admin Account**: Check the console output from `makeAdmin.js`
-- **Test User**: Check the console output from `seedUsers.js`
+```powershell
+cd RestaurantReservationMvc
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=restaurant_reservation_system;Username=postgres;Password=YOUR_POSTGRES_PASSWORD"
+```
 
-## 🤝 Contributing
+Do not commit passwords or other credentials to source control.
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+## Run the application
 
-## 📝 License
+From the repository root:
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+```powershell
+dotnet restore
+dotnet run --project "RestaurantReservationMvc\RestaurantReservationMvc.csproj"
+```
 
-## 📞 Support
+Open the URL shown in the terminal, normally:
 
-If you have any questions or need help, please open an issue on GitHub.
+- http://localhost:5071
+- https://localhost:7164
 
----
+Keep the terminal running while using the application. On startup, the application creates the required Identity and MVC tables if needed and seeds development roles, accounts, and a sample reservation.
 
-**Note**: This is a development project. For production deployment, additional security measures and optimizations should be implemented.</content>
-<parameter name="filePath">c:\Users\hp\Downloads\restaurant-system\README.md
+## Development accounts
+
+- Admin: `admin@fiacreeats.com` / `Admin@12345`
+- Customer: `customer@fiacreeats.com` / `Customer@12345`
+
+Change these development credentials before any deployment.
+
+## Run tests
+
+Run the automated reservation and authorization tests from the repository root:
+
+```powershell
+dotnet test "RestaurantReservationMvc.Tests\RestaurantReservationMvc.Tests.csproj"
+```
+
+The tests cover invalid reservation input, administrator approval, administrator rejection, and preventing a customer from viewing another customer's reservation.
+
+## Project structure
+
+```text
+Restaurant_reservation_system-master/
+├── RestaurantReservationMvc/
+│   ├── Controllers/       MVC request and CRUD actions
+│   ├── Data/              EF Core context and database seeding
+│   ├── Models/             Database entities and form models
+│   ├── Views/              Razor pages and shared layout
+│   ├── wwwroot/            CSS, JavaScript, libraries, and local images
+│   ├── Program.cs          Service registration and application pipeline
+│   └── README.md           Detailed MVC project notes
+├── RestaurantReservationMvc.Tests/
+│   └── ReservationWorkflowTests.cs
+├── PROJECT_REPORT.md       Submission report
+└── README.md               This project guide
+```
+
+## Database and security notes
+
+The application creates tables at startup for local coursework demonstration. The main database tables are `MvcUsers` and `MvcReservations`; ASP.NET Core Identity tables support authentication and roles. Reservation records use a foreign key to the application user and unique indexes protect email addresses and reservation references.
+
+For production, use migrations or a controlled deployment script instead of startup schema creation, replace the development credentials, upgrade dependencies when compatible security updates are available, and use managed secret storage.
+
+## Submission documentation
+
+See [PROJECT_REPORT.md](PROJECT_REPORT.md) for the project problem statement, objectives, database design, MVC structure, CRUD implementation, validation, authorization, testing, and demonstration procedure.

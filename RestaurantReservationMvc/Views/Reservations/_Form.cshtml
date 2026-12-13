@@ -1,14 +1,35 @@
 @model Reservation
 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 <div class="row g-3">
-	<div class="col-md-6"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control" /><span asp-validation-for="FullName" class="text-danger"></span></div>
-	<div class="col-md-6"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
-	<div class="col-md-6"><label asp-for="Phone" class="form-label"></label><input asp-for="Phone" class="form-control" /><span asp-validation-for="Phone" class="text-danger"></span></div>
-	<div class="col-md-3"><label asp-for="Date" class="form-label"></label><input asp-for="Date" class="form-control" /><span asp-validation-for="Date" class="text-danger"></span></div>
-	<div class="col-md-3"><label asp-for="Time" class="form-label"></label><input asp-for="Time" class="form-control" /><span asp-validation-for="Time" class="text-danger"></span></div>
-	<div class="col-md-3"><label asp-for="Guests" class="form-label"></label><input asp-for="Guests" class="form-control" /><span asp-validation-for="Guests" class="text-danger"></span></div>
-	<div class="col-md-3"><label asp-for="TableNumber" class="form-label"></label><input asp-for="TableNumber" class="form-control" min="1" max="50" /><span asp-validation-for="TableNumber" class="text-danger"></span></div>
-	<div class="col-md-3"><label asp-for="Seating" class="form-label"></label><select asp-for="Seating" class="form-select"><option>Any</option><option>Indoor</option><option>Outdoor</option><option>Window</option></select></div>
-	<div class="col-md-6"><label asp-for="Occasion" class="form-label"></label><input asp-for="Occasion" class="form-control" /></div>
-	<div class="col-12"><label asp-for="SpecialRequests" class="form-label"></label><textarea asp-for="SpecialRequests" class="form-control" rows="3"></textarea><span asp-validation-for="SpecialRequests" class="text-danger"></span></div>
+	<div class="col-lg-6">
+		<section class="form-section" aria-labelledby="guest-details-heading">
+			<h2 id="guest-details-heading">Guest details</h2>
+			<div class="row g-3">
+				<div class="col-12"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control" autocomplete="name" /><span asp-validation-for="FullName" class="text-danger"></span></div>
+				<div class="col-md-6"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" autocomplete="email" /><span asp-validation-for="Email" class="text-danger"></span></div>
+				<div class="col-md-6"><label asp-for="Phone" class="form-label"></label><input asp-for="Phone" class="form-control" autocomplete="tel" /><span asp-validation-for="Phone" class="text-danger"></span></div>
+			</div>
+		</section>
+	</div>
+	<div class="col-lg-6">
+		<section class="form-section" aria-labelledby="booking-details-heading">
+			<h2 id="booking-details-heading">Booking details</h2>
+			<div class="row g-3">
+				<div class="col-md-6"><label asp-for="Date" class="form-label"></label><input asp-for="Date" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" /><small class="form-text text-muted">Choose today or a future date.</small><span asp-validation-for="Date" class="text-danger d-block"></span></div>
+				<div class="col-md-6"><label asp-for="Time" class="form-label"></label><input asp-for="Time" class="form-control" /><small class="form-text text-muted">Reservations are subject to availability.</small><span asp-validation-for="Time" class="text-danger d-block"></span></div>
+				<div class="col-md-6"><label asp-for="Guests" class="form-label"></label><input asp-for="Guests" class="form-control" min="1" max="20" /><span asp-validation-for="Guests" class="text-danger"></span></div>
+				<div class="col-md-6"><label asp-for="TableNumber" class="form-label"></label><input asp-for="TableNumber" class="form-control" min="1" max="50" /><small class="form-text text-muted">Final table assignment is confirmed by staff.</small><span asp-validation-for="TableNumber" class="text-danger d-block"></span></div>
+			</div>
+		</section>
+	</div>
+	<div class="col-12">
+		<section class="form-section" aria-labelledby="preferences-heading">
+			<h2 id="preferences-heading">Preferences and requests</h2>
+			<div class="row g-3">
+				<div class="col-md-4"><label asp-for="Seating" class="form-label"></label><select asp-for="Seating" class="form-select"><option>Any</option><option>Indoor</option><option>Outdoor</option><option>Window</option></select><span asp-validation-for="Seating" class="text-danger"></span></div>
+				<div class="col-md-8"><label asp-for="Occasion" class="form-label"></label><input asp-for="Occasion" class="form-control" /><span asp-validation-for="Occasion" class="text-danger"></span></div>
+				<div class="col-12"><label asp-for="SpecialRequests" class="form-label"></label><textarea asp-for="SpecialRequests" class="form-control" rows="3"></textarea><span asp-validation-for="SpecialRequests" class="text-danger"></span></div>
+			</div>
+		</section>
+	</div>
 </div>

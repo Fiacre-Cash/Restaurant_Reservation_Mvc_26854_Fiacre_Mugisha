@@ -1,5 +1,20 @@
 html {
   font-size: 14px;
+  --page-background: #f7f8fa;
+  --page-text: #172033;
+  --surface: #ffffff;
+  --border: #dce2ea;
+  --muted-text: #64748b;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --page-background: #0f172a;
+  --page-text: #edf2f7;
+  --surface: #172033;
+  --border: #334155;
+  --muted-text: #a9b5c5;
+  color-scheme: dark;
 }
 
 .auth-card {
@@ -12,9 +27,63 @@ html {
   box-shadow: 0 1rem 2rem rgba(16, 28, 44, 0.1);
 }
 
+.status-badge {
+  min-width: 5.5rem;
+  text-align: center;
+}
+
+.status-pending {
+  color: #664d03;
+  background-color: #fff3cd;
+}
+
+.status-approved {
+  color: #0f5132;
+  background-color: #d1e7dd;
+}
+
+.status-rejected {
+  color: #842029;
+  background-color: #f8d7da;
+}
+
+.status-cancelled {
+  color: #41464b;
+  background-color: #e2e3e5;
+}
+
+.form-section {
+  height: 100%;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.form-section h2 {
+  margin-bottom: 1.25rem;
+  font-size: 1.1rem;
+}
+
+.admin-actions {
+  min-width: 220px;
+}
+
 @media (min-width: 768px) {
   html {
     font-size: 16px;
+  }
+
+  .admin-actions {
+    min-width: 0;
+  }
+
+  .admin-actions form {
+    flex-wrap: wrap;
+  }
+
+  .admin-actions .form-control {
+    flex: 1 1 6rem;
   }
 }
 
@@ -78,7 +147,7 @@ body {
   padding: 4.5rem 4rem;
   color: #ffffff;
   border-radius: 1.25rem;
-  background-image: linear-gradient(90deg, rgba(8, 18, 30, 0.9), rgba(8, 18, 30, 0.52)), url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1800&q=85");
+  background-image: linear-gradient(90deg, rgba(8, 18, 30, 0.9), rgba(8, 18, 30, 0.52)), url("../images/restaurant-interior.jpg");
   background-position: center;
   background-size: cover;
   box-shadow: 0 1rem 2.5rem rgba(16, 28, 44, 0.18);

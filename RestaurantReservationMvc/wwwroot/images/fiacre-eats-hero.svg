@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Warm restaurant dining room</title>
+  <desc id="desc">A warm illustrated restaurant interior with tables, pendant lights, and greenery.</desc>
+  <defs>
+	<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+	  <stop offset="0" stop-color="#263b4d"/>
+	  <stop offset="1" stop-color="#101c2c"/>
+	</linearGradient>
+	<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+	  <stop offset="0" stop-color="#9a6948"/>
+	  <stop offset="1" stop-color="#4e3028"/>
+	</linearGradient>
+	<radialGradient id="light">
+	  <stop offset="0" stop-color="#f9d78d" stop-opacity=".95"/>
+	  <stop offset="1" stop-color="#e7b45b" stop-opacity="0"/>
+	</radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#wall)"/>
+  <path d="M0 590h1600v310H0z" fill="url(#floor)"/>
+  <path d="M120 0h210v540H120zM1270 0h210v540h-210z" fill="#172a39" opacity=".8"/>
+  <path d="M190 80h70v460h-70zM1340 80h70v460h-70z" fill="#e7b45b" opacity=".35"/>
+  <g fill="url(#light)">
+	<circle cx="420" cy="270" r="210"/><circle cx="800" cy="225" r="240"/><circle cx="1180" cy="270" r="210"/>
+  </g>
+  <g stroke="#e7b45b" stroke-width="8" fill="#172033">
+	<path d="M420 0v180"/><path d="M800 0v135"/><path d="M1180 0v180"/>
+	<path d="M370 180h100l-20 90h-60z"/><path d="M750 135h100l-20 90h-60z"/><path d="M1130 180h100l-20 90h-60z"/>
+  </g>
+  <g fill="#d5a35b" stroke="#3b2521" stroke-width="10">
+	<ellipse cx="430" cy="655" rx="160" ry="45"/><path d="M320 650l-35 190h35l110-170 110 170h35l-35-190z"/>
+	<ellipse cx="800" cy="610" rx="190" ry="50"/><path d="M675 610l-40 230h38l127-210 127 210h38l-40-230z"/>
+	<ellipse cx="1170" cy="655" rx="160" ry="45"/><path d="M1060 650l-35 190h35l110-170 110 170h35l-35-190z"/>
+  </g>
+  <g fill="#52755e" stroke="#172a39" stroke-width="8">
+	<path d="M70 560q60-180 120 0zM1450 560q60-180 120 0z"/><path d="M800 530q-60-190-120-240 120 20 120 240zM800 530q60-190 120-240-120 20-120 240z"/>
+  </g>
+</svg>

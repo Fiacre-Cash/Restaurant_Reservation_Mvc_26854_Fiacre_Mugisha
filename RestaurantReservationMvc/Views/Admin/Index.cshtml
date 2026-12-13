@@ -7,8 +7,15 @@
 </div>
 @if (TempData["SuccessMessage"] is string success) { <div class="alert alert-success">@success</div> }
 @if (TempData["ErrorMessage"] is string error) { <div class="alert alert-danger">@error</div> }
+<div class="row g-3 mb-4" aria-label="Reservation summary">
+	<div class="col-6 col-lg"><div class="card h-100"><div class="card-body"><div class="small text-muted">Total</div><div class="fs-3 fw-bold">@ViewBag.TotalCount</div></div></div></div>
+	<div class="col-6 col-lg"><div class="card h-100 border-warning"><div class="card-body"><div class="small text-muted">Pending</div><div class="fs-3 fw-bold text-warning-emphasis">@ViewBag.PendingCount</div></div></div></div>
+	<div class="col-6 col-lg"><div class="card h-100 border-success"><div class="card-body"><div class="small text-muted">Approved</div><div class="fs-3 fw-bold text-success">@ViewBag.ApprovedCount</div></div></div></div>
+	<div class="col-6 col-lg"><div class="card h-100 border-danger"><div class="card-body"><div class="small text-muted">Rejected</div><div class="fs-3 fw-bold text-danger">@ViewBag.RejectedCount</div></div></div></div>
+	<div class="col-6 col-lg"><div class="card h-100 border-secondary"><div class="card-body"><div class="small text-muted">Cancelled</div><div class="fs-3 fw-bold text-secondary">@ViewBag.CancelledCount</div></div></div></div>
+</div>
 <div class="table-responsive"><table class="table table-striped align-middle">
-<thead><tr><th>Reference</th><th>Customer</th><th>Booking</th><th>Guests</th><th>Status</th><th>Decision</th></tr></thead>
+<thead><tr><th scope="col">Reference</th><th scope="col">Customer</th><th scope="col">Booking</th><th scope="col">Guests</th><th scope="col">Status</th><th scope="col">Decision</th></tr></thead>
 <tbody>
 @foreach (var item in Model)
 {
@@ -17,13 +24,13 @@
 	<td>@item.FullName<br /><small class="text-muted">@item.Email</small></td>
 	<td>@item.Date.ToString("dd MMM yyyy")<br />@item.Time.ToString("HH:mm")</td>
 	<td>@item.Guests</td>
-	<td><span class="badge text-bg-secondary">@item.Status</span>@if (item.Status == "Approved") { <div class="small mt-1">Table @item.TableNumber</div> }</td>
-	<td>
+	<td><span class="badge status-badge status-@item.Status.ToLowerInvariant()">@item.Status</span>@if (item.Status == "Approved") { <div class="small mt-1">Table @item.TableNumber</div> }</td>
+	<td class="admin-actions">
 		@if (item.Status == "Pending")
 		{
 			<form asp-action="Approve" method="post" class="d-flex gap-2 mb-2">
 				<input type="hidden" name="id" value="@item.Id" />
-				<input type="number" name="tableNumber" value="@item.TableNumber" min="1" max="50" class="form-control form-control-sm" style="width: 90px" aria-label="Table number" />
+				<input type="number" name="tableNumber" value="@item.TableNumber" min="1" max="50" class="form-control form-control-sm" aria-label="Table number for @item.RefNumber" />
 				<button class="btn btn-sm btn-success" type="submit">Approve</button>
 			</form>
 			<form asp-action="Reject" method="post"><input type="hidden" name="id" value="@item.Id" /><button class="btn btn-sm btn-outline-danger" type="submit">Reject</button></form>

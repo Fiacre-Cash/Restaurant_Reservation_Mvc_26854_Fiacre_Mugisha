@@ -15,6 +15,10 @@
 {
 	<div class="alert alert-success">@message</div>
 }
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+	<div class="alert alert-danger">@errorMessage</div>
+}
 
 <form method="get" class="row g-2 mb-4">
 	<div class="col-md-5">
@@ -25,7 +29,7 @@
 		<label class="visually-hidden" for="status">Status</label>
 		<select class="form-select" id="status" name="status">
 			<option value="">All statuses</option>
-			@foreach (var value in new[] { "Pending", "Confirmed", "Cancelled" })
+			@foreach (var value in new[] { "Pending", "Approved", "Rejected", "Cancelled" })
 			{
 				<option value="@value" selected="@(ViewBag.Status == value)">@value</option>
 			}
@@ -37,7 +41,7 @@
 
 <div class="table-responsive">
 <table class="table table-striped align-middle">
-	<thead><tr><th>Reference</th><th>Guest</th><th>Date</th><th>Time</th><th>Guests</th><th>Table</th><th>Status</th><th></th></tr></thead>
+	<thead><tr><th scope="col">Reference</th><th scope="col">Guest</th><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Guests</th><th scope="col">Table</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
 	<tbody>
 	@foreach (var item in Model)
 	{
@@ -48,7 +52,7 @@
 			<td>@item.Time.ToString("HH:mm")</td>
 			<td>@item.Guests</td>
 			<td>@(item.Status == "Approved" ? $"Table {item.TableNumber}" : "Assigned after approval")</td>
-			<td><span class="badge text-bg-secondary">@item.Status</span></td>
+			<td><span class="badge status-badge status-@item.Status.ToLowerInvariant()">@item.Status</span></td>
 			<td class="text-nowrap">
 				<a asp-action="Details" asp-route-id="@item.Id">Details</a> |
 				<a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |

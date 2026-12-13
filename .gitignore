@@ -11,6 +11,9 @@ yarn-error.log*
 .env.test.local
 .env.production.local
 
+# Local ASP.NET Core user-secrets storage
+appsettings.Local.json
+
 # Logs
 logs/
 *.log

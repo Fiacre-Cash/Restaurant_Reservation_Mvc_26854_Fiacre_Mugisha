@@ -67,6 +67,7 @@ public class ReservationsController(ApplicationDbContext context, UserManager<Id
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("FullName,Email,Phone,Date,Time,Guests,TableNumber,Seating,Occasion,SpecialRequests")] Reservation reservation)
     {
+        ValidateDateAndTime(reservation);
         await ValidateCapacityAsync(reservation);
 
         if (!ModelState.IsValid)
@@ -115,6 +116,7 @@ public class ReservationsController(ApplicationDbContext context, UserManager<Id
             return NotFound();
         }
 
+        ValidateDateAndTime(input);
         await ValidateCapacityAsync(input, id);
         if (!ModelState.IsValid)
         {
@@ -197,6 +199,21 @@ public class ReservationsController(ApplicationDbContext context, UserManager<Id
         if (await query.CountAsync() >= TableCapacity)
         {
             ModelState.AddModelError(string.Empty, "No tables are available for this date and time.");
+        }
+    }
+
+    private void ValidateDateAndTime(Reservation reservation)
+    {
+        var today = DateTime.Today;
+        if (reservation.Date.Date < today)
+        {
+            ModelState.AddModelError(nameof(Reservation.Date), "Reservation date cannot be in the past.");
+            return;
+        }
+
+        if (reservation.Date.Date == today && reservation.Time <= TimeOnly.FromDateTime(DateTime.Now))
+        {
+            ModelState.AddModelError(nameof(Reservation.Time), "Please choose a future reservation time.");
         }
     }
 

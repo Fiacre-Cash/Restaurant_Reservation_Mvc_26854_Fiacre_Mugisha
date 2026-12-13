@@ -17,6 +17,11 @@ public class AdminController(ApplicationDbContext context) : Controller
             .ThenBy(reservation => reservation.Date)
             .ThenBy(reservation => reservation.Time)
             .ToListAsync();
+        ViewBag.TotalCount = reservations.Count;
+        ViewBag.PendingCount = reservations.Count(reservation => reservation.Status == "Pending");
+        ViewBag.ApprovedCount = reservations.Count(reservation => reservation.Status == "Approved");
+        ViewBag.RejectedCount = reservations.Count(reservation => reservation.Status == "Rejected");
+        ViewBag.CancelledCount = reservations.Count(reservation => reservation.Status == "Cancelled");
         return View(reservations);
     }
 

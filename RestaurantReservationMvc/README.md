@@ -5,12 +5,18 @@ An ASP.NET Core MVC implementation of the restaurant reservation system for the 
 ## Run the project
 
 1. Ensure PostgreSQL is running and the `restaurant_reservation_system` database exists.
-2. Provide `ConnectionStrings__DefaultConnection` through an environment variable or user secret; the tracked `appsettings.json` contains a password placeholder.
+2. Provide `ConnectionStrings__DefaultConnection` through an environment variable or user secret. Never commit database credentials.
 3. From this directory, run:
 
 ```powershell
 dotnet restore
 dotnet run
+```
+
+For local development, set the connection string as a user secret from this directory:
+
+```powershell
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=restaurant_reservation_system;Username=postgres;Password=YOUR_POSTGRES_PASSWORD"
 ```
 
 4. Open the URL printed by ASP.NET Core.
